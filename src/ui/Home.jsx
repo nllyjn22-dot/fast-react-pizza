@@ -1,0 +1,27 @@
+import { useSelector } from "react-redux";
+import CreateUser from "../features/user/CreateUser";
+import Button from "../features/user/Button";
+function Home() {
+  const username = useSelector((state) => state.user.username);
+  return (
+    <div className="my-10  sm:my-16  px-4 text-center">
+      <h1 className="text-xl text-center font-semibold md:text-3xl text-stone-700 mb-8">
+        The best pizza
+        <br />
+        <span className="text-yellow-500">
+          Straight out of the oven, straight to
+        </span>
+      </h1>
+      {username === "" ? (
+        <CreateUser />
+      ) : (
+        <Button to="/menu" type="primary">
+          {" "}
+          Continue ordering , {username}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+export default Home;
